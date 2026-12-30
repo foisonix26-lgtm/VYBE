@@ -75,19 +75,20 @@ index 148e178..acaae0f 100644
 +# mpv is called from native code, so R8 must not rename or remove it.
 +-keep class is.xyz.mpv.** { *; }
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 0a24a05..8d6ae6e 100644
+index 0a24a05..9033ef2 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
-@@ -16,6 +16,8 @@
+@@ -16,6 +16,9 @@
      <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
          android:maxSdkVersion="29"
          tools:ignore="ScopedStorage" />
 +    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
 +    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
++    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
      <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
          android:maxSdkVersion="32" />
  
-@@ -120,7 +122,7 @@
+@@ -120,7 +123,7 @@
          android:fullBackupContent="@xml/backup_rules"
          android:dataExtractionRules="@xml/data_extraction_rules"
          android:networkSecurityConfig="@xml/network_security_config"
@@ -96,7 +97,7 @@ index 0a24a05..8d6ae6e 100644
          android:label="@string/app_name"
          android:requestLegacyExternalStorage="true"
          android:supportsRtl="true"
-@@ -146,7 +148,7 @@
+@@ -146,7 +149,7 @@
              android:exported="true"
              android:enabled="true"
              android:label="@string/app_name"
@@ -105,7 +106,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.MAIN" />
                  <category android:name="android.intent.category.LAUNCHER" />
-@@ -162,7 +164,7 @@
+@@ -162,7 +165,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/app_name"
@@ -114,7 +115,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.MAIN" />
                  <category android:name="android.intent.category.LAUNCHER" />
-@@ -178,7 +180,7 @@
+@@ -178,7 +181,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/app_name"
@@ -123,7 +124,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.MAIN" />
                  <category android:name="android.intent.category.LAUNCHER" />
-@@ -219,7 +221,7 @@
+@@ -219,7 +222,7 @@
              android:exported="true"
              android:enabled="true"
              android:label="@string/share_label_video"
@@ -132,7 +133,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -232,7 +234,7 @@
+@@ -232,7 +235,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_video"
@@ -141,7 +142,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -245,7 +247,7 @@
+@@ -245,7 +248,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_video"
@@ -150,7 +151,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -260,7 +262,7 @@
+@@ -260,7 +263,7 @@
              android:exported="true"
              android:enabled="true"
              android:label="@string/instant_label"
@@ -159,7 +160,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -273,7 +275,7 @@
+@@ -273,7 +276,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_label"
@@ -168,7 +169,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -286,7 +288,7 @@
+@@ -286,7 +289,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_label"
@@ -177,7 +178,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -301,7 +303,7 @@
+@@ -301,7 +304,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_audio_label"
@@ -186,7 +187,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -314,7 +316,7 @@
+@@ -314,7 +317,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_audio_label"
@@ -195,7 +196,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -327,7 +329,7 @@
+@@ -327,7 +330,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_audio_label"
@@ -204,7 +205,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -342,7 +344,7 @@
+@@ -342,7 +345,7 @@
              android:exported="true"
              android:enabled="true"
              android:label="@string/share_label_gallery"
@@ -213,7 +214,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -355,7 +357,7 @@
+@@ -355,7 +358,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_gallery"
@@ -222,7 +223,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -368,7 +370,7 @@
+@@ -368,7 +371,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_gallery"
@@ -231,7 +232,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -383,7 +385,7 @@
+@@ -383,7 +386,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_adaptive"
@@ -240,7 +241,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -396,7 +398,7 @@
+@@ -396,7 +399,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_adaptive"
@@ -249,7 +250,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -409,7 +411,7 @@
+@@ -409,7 +412,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/share_label_adaptive"
@@ -258,7 +259,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -424,7 +426,7 @@
+@@ -424,7 +427,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/save_to_hazel"
@@ -267,7 +268,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -437,7 +439,7 @@
+@@ -437,7 +440,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/save_to_hazel"
@@ -276,7 +277,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -450,7 +452,7 @@
+@@ -450,7 +453,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/save_to_hazel"
@@ -285,7 +286,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -465,7 +467,7 @@
+@@ -465,7 +468,7 @@
              android:exported="true"
              android:enabled="true"
              android:label="@string/instant_gallery_label"
@@ -294,7 +295,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -478,7 +480,7 @@
+@@ -478,7 +481,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_gallery_label"
@@ -303,7 +304,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -491,7 +493,7 @@
+@@ -491,7 +494,7 @@
              android:exported="true"
              android:enabled="false"
              android:label="@string/instant_gallery_label"
@@ -312,7 +313,7 @@ index 0a24a05..8d6ae6e 100644
              <intent-filter>
                  <action android:name="android.intent.action.SEND" />
                  <category android:name="android.intent.category.DEFAULT" />
-@@ -517,6 +519,14 @@
+@@ -517,6 +520,14 @@
               Hazel in the system's "Open with" list for audio and video files: sound in the
               music sheet over the app it came from, a video full screen.
          -->
@@ -327,6 +328,30 @@ index 0a24a05..8d6ae6e 100644
          <activity
              android:name=".ui.player.PlayerActivity"
              android:exported="true"
+diff --git a/app/src/main/java/com/hazel/android/HazelActivity.kt b/app/src/main/java/com/hazel/android/HazelActivity.kt
+index fd0275e..6d632b2 100644
+--- a/app/src/main/java/com/hazel/android/HazelActivity.kt
++++ b/app/src/main/java/com/hazel/android/HazelActivity.kt
+@@ -101,6 +101,7 @@ class HazelActivity : ComponentActivity() {
+ 
+         // Switch from splash theme to real theme immediately
+         setTheme(R.style.Theme_Hazel)
++        if (savedInstanceState == null) com.hazel.android.utils.LastCrash.show(this)
+ 
+         enableEdgeToEdge()
+         handleShareIntent(intent)
+diff --git a/app/src/main/java/com/hazel/android/HazelApp.kt b/app/src/main/java/com/hazel/android/HazelApp.kt
+index dc42df0..4700999 100644
+--- a/app/src/main/java/com/hazel/android/HazelApp.kt
++++ b/app/src/main/java/com/hazel/android/HazelApp.kt
+@@ -92,6 +92,7 @@ class HazelApp : Application(), SingletonImageLoader.Factory {
+ 
+         // Install crash logger — captures uncaught exceptions in-memory
+         CrashLogger.install(this)
++        com.hazel.android.utils.LastCrash.install(this)
+ 
+         applicationScope.launch { com.hazel.android.data.SettingsRepository.applyUpdateNoticesOff(this@HazelApp) }
+         applicationScope.launch(kotlinx.coroutines.Dispatchers.IO) { com.hazel.android.util.AppShortcuts.publish(this@HazelApp) }
 diff --git a/app/src/main/java/com/hazel/android/data/PlayerCaptionSettings.kt b/app/src/main/java/com/hazel/android/data/PlayerCaptionSettings.kt
 index 7dbd9cc..f5e5bee 100644
 --- a/app/src/main/java/com/hazel/android/data/PlayerCaptionSettings.kt
@@ -442,7 +467,7 @@ index 0000000..1a8662e
 +    }.getOrNull()
 +}
 diff --git a/app/src/main/java/com/hazel/android/download/playback/PlaybackController.kt b/app/src/main/java/com/hazel/android/download/playback/PlaybackController.kt
-index 6263ac3..a30f673 100644
+index 6263ac3..c60e857 100644
 --- a/app/src/main/java/com/hazel/android/download/playback/PlaybackController.kt
 +++ b/app/src/main/java/com/hazel/android/download/playback/PlaybackController.kt
 @@ -197,7 +197,7 @@ class PlaybackController(
@@ -462,24 +487,110 @@ index 6263ac3..a30f673 100644
              else -> null
          }
          if (wanted?.id == captionTrack?.id) return
-@@ -396,7 +397,7 @@ class PlaybackController(
+@@ -396,7 +397,13 @@ class PlaybackController(
          if (wanted == null || wanted.kind == CaptionKind.EMBEDDED) return
          captionJob = scope.launch {
              val lines = fetchedCaptions[wanted.id] ?: withContext(Dispatchers.IO) {
 -                PlayerFactory.fetchText(wanted.url)?.let { runCatching { Captions.lines(it, wanted.ext) }.getOrNull() }
-+                (if (wanted.url.startsWith("/")) LocalSubtitles.read(wanted.url) else PlayerFactory.fetchText(wanted.url))?.let { runCatching { Captions.lines(it, wanted.ext) }.getOrNull() }
++                (when {
++                    wanted.url.startsWith("/") -> LocalSubtitles.read(wanted.url)
++                    wanted.url.startsWith("content:") -> runCatching {
++                        app.contentResolver.openInputStream(android.net.Uri.parse(wanted.url))?.use { it.reader().readText() }
++                    }.getOrNull()
++                    else -> PlayerFactory.fetchText(wanted.url)
++                })?.let { runCatching { Captions.lines(it, wanted.ext) }.getOrNull() }
              }?.takeIf { it.isNotEmpty() }?.also { fetchedCaptions[wanted.id] = it }
              if (released || captionTrack != wanted) return@launch
              if (lines == null) {
+@@ -408,7 +415,7 @@ class PlaybackController(
+             captionTicker = scope.launch {
+                 while (isActive) {
+                     if (!quiet) {
+-                        val now = Captions.at(captionLines, player.currentPosition)
++                        val now = Captions.at(captionLines, player.currentPosition - captionDelayMs)
+                         if (now != caption) caption = now
+                     }
+                     delay(if (quiet) QUIET_TICK_MS else if (isPlaying) CAPTION_TICK_MS else PAUSED_CAPTION_TICK_MS)
+@@ -490,6 +497,61 @@ class PlaybackController(
+     private fun sourceOf(track: Track) =
+         PlayerFactory.sourceFor(PlayableStream(url = track.uri, engine = ListingSource.YT_DLP), track.metadata)
+ 
++    var speed by mutableStateOf(1f)
++        private set
++    var pitch by mutableStateOf(1f)
++        private set
++    /** Positive shows downloaded or external subtitles later. */
++    var captionDelayMs by mutableStateOf(0L)
++        private set
++    var equalizerPreset by mutableStateOf("Off")
++        private set
++    private var equalizer: android.media.audiofx.Equalizer? = null
++
++    fun changeSpeed(value: Float) {
++        speed = value
++        player.playbackParameters = androidx.media3.common.PlaybackParameters(speed, pitch)
++    }
++
++    /** Pitch in semitones; speed is unchanged. */
++    fun changePitch(semitones: Int) {
++        pitch = Math.pow(2.0, semitones.coerceIn(-12, 12) / 12.0).toFloat()
++        player.playbackParameters = androidx.media3.common.PlaybackParameters(speed, pitch)
++    }
++
++    fun changeCaptionDelay(ms: Long) {
++        captionDelayMs = ms
++    }
++
++    private fun effect(): android.media.audiofx.Equalizer? =
++        equalizer ?: runCatching { android.media.audiofx.Equalizer(0, player.audioSessionId) }
++            .getOrNull()?.also { equalizer = it }
++
++    /** The phone's own equalizer presets, with Off first. */
++    fun equalizerPresets(): List<String> = listOf("Off") + runCatching {
++        effect()?.let { eq -> (0 until eq.numberOfPresets).map { eq.getPresetName(it.toShort()) } }
++    }.getOrNull().orEmpty()
++
++    fun chooseEqualizer(name: String) {
++        val eq = effect() ?: return
++        runCatching {
++            val index = equalizerPresets().indexOf(name) - 1
++            if (index >= 0) eq.usePreset(index.toShort())
++            eq.enabled = index >= 0
++            equalizerPreset = name
++        }
++    }
++
++    /** Puts on a subtitle file the person chose. */
++    fun addSubtitle(uri: String, name: String) {
++        val ext = name.substringAfterLast('.', "").lowercase()
++        if (ext !in Captions.FORMATS) return
++        val track = CaptionTrack(name, CaptionKind.UPLOADED, uri, ext)
++        captionTracks = listOf(track) + captionTracks.filter { it.id != track.id }
++        fetchedCaptions.remove(track.id)
++        selectCaption(track.id)
++    }
++
+     /** Moves by [deltaMs], forwards or back, without leaving the media. */
+     fun seekBy(deltaMs: Long) {
+         val end = durationMs.takeIf { it > 0 } ?: Long.MAX_VALUE
+@@ -517,6 +579,8 @@ class PlaybackController(
+     fun release() {
+         if (released) return
+         released = true
++        runCatching { equalizer?.release() }
++        equalizer = null
+         loadJob?.cancel()
+         stopRead()
+         captionJob?.cancel()
 diff --git a/app/src/main/java/com/hazel/android/ui/components/player/InlinePlayer.kt b/app/src/main/java/com/hazel/android/ui/components/player/InlinePlayer.kt
-index 4eda03e..e572235 100644
+index 4eda03e..bf6a3a4 100644
 --- a/app/src/main/java/com/hazel/android/ui/components/player/InlinePlayer.kt
 +++ b/app/src/main/java/com/hazel/android/ui/components/player/InlinePlayer.kt
 @@ -238,6 +238,7 @@ fun FullscreenPlayer(
      onBack: (() -> Unit)? = null
  ) = FullscreenWindow(controller.aspectRatio, onExit) {
      val menus = rememberPlayerMenus()
-+    SwipeLevels(controller.playingUrl) {
++    SwipeLevels(controller) {
      PlayerArea(
          controller = controller,
          thumbnail = thumbnail,
@@ -546,12 +657,21 @@ index 4c99a74..3169661 100644
 +}
 diff --git a/app/src/main/java/com/hazel/android/ui/components/player/SwipeLevels.kt b/app/src/main/java/com/hazel/android/ui/components/player/SwipeLevels.kt
 new file mode 100644
-index 0000000..005e8c4
+index 0000000..41dc5aa
 --- /dev/null
 +++ b/app/src/main/java/com/hazel/android/ui/components/player/SwipeLevels.kt
-@@ -0,0 +1,164 @@
+@@ -0,0 +1,253 @@
 +package com.hazel.android.ui.components.player
 +
++import androidx.compose.material.icons.filled.Tune
++import com.hazel.android.download.playback.PlaybackController
++import androidx.compose.material3.TextButton
++import androidx.compose.material.icons.filled.NoteAdd
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.gestures.detectDragGestures
++import androidx.activity.result.contract.ActivityResultContracts
++import androidx.activity.compose.rememberLauncherForActivityResult
++import android.provider.OpenableColumns
 +import android.content.ContentUris
 +import android.content.Context
 +import android.content.Intent
@@ -559,7 +679,6 @@ index 0000000..005e8c4
 +import android.net.Uri
 +import android.provider.MediaStore
 +import androidx.compose.foundation.background
-+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 +import androidx.compose.foundation.layout.Box
 +import androidx.compose.foundation.layout.Column
 +import androidx.compose.foundation.layout.fillMaxSize
@@ -618,10 +737,20 @@ index 0000000..005e8c4
 +    videos
 +}.getOrDefault(emptyList())
 +
-+/** Swipe up or down: brightness on the left half, volume on the right, shown as a ring in the middle. */
++/** Swipe up or down for brightness (left) and volume (right), sideways to seek. */
 +@Composable
-+internal fun SwipeLevels(current: String, content: @Composable () -> Unit) {
++internal fun SwipeLevels(controller: PlaybackController, content: @Composable () -> Unit) {
++    val current = controller.playingUrl
 +    val context = LocalContext.current
++    var seek by remember { mutableStateOf<Int?>(null) }
++    var more by remember { mutableStateOf(false) }
++    val pickSubtitle = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
++        if (uri != null) {
++            val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
++                ?.use { if (it.moveToFirst()) it.getString(0) else null } ?: uri.lastPathSegment.orEmpty()
++            controller.addSubtitle(uri.toString(), name)
++        }
++    }
 +    val view = LocalView.current
 +    val audio = remember { context.getSystemService(AudioManager::class.java) }
 +    var level by remember { mutableStateOf<Pair<Boolean, Float>?>(null) }
@@ -637,12 +766,20 @@ index 0000000..005e8c4
 +    LaunchedEffect(current) { list = withContext(Dispatchers.IO) { siblings(context, current) } }
 +
 +    Box(
-+        Modifier.fillMaxSize().pointerInput(Unit) {
++        Modifier.fillMaxSize().pointerInput(controller) {
 +            var volume = false
++            var sideways: Boolean? = null
 +            var value = 0f
-+            detectVerticalDragGestures(
++            var moved = 0f
++            fun end() {
++                if (sideways == true) controller.seekBy((moved / size.width * 120_000).toLong())
++                seek = null
++            }
++            detectDragGestures(
 +                onDragStart = { start ->
 +                    volume = start.x > size.width / 2
++                    sideways = null
++                    moved = 0f
 +                    value = if (volume) {
 +                        audio.getStreamVolume(AudioManager.STREAM_MUSIC).toFloat() /
 +                            audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
@@ -650,19 +787,28 @@ index 0000000..005e8c4
 +                        (view.parent as? DialogWindowProvider)?.window?.attributes?.screenBrightness
 +                            ?.takeIf { it >= 0f } ?: 0.5f
 +                    }
-+                }
++                },
++                onDragEnd = { end() },
++                onDragCancel = { seek = null }
 +            ) { change, drag ->
 +                change.consume()
-+                value = (value - drag / size.height * 1.3f).coerceIn(0f, 1f)
-+                if (volume) {
-+                    val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-+                    audio.setStreamVolume(AudioManager.STREAM_MUSIC, (value * max).toInt(), 0)
++                if (sideways == null) sideways = kotlin.math.abs(drag.x) > kotlin.math.abs(drag.y)
++                if (sideways == true) {
++                    moved += drag.x
++                    // A full swipe across the screen is two minutes.
++                    seek = (moved / size.width * 120).toInt()
 +                } else {
-+                    (view.parent as? DialogWindowProvider)?.window?.let { window ->
-+                        window.attributes = window.attributes.apply { screenBrightness = value.coerceAtLeast(0.01f) }
++                    value = (value - drag.y / size.height * 1.3f).coerceIn(0f, 1f)
++                    if (volume) {
++                        val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
++                        audio.setStreamVolume(AudioManager.STREAM_MUSIC, (value * max).toInt(), 0)
++                    } else {
++                        (view.parent as? DialogWindowProvider)?.window?.let { window ->
++                            window.attributes = window.attributes.apply { screenBrightness = value.coerceAtLeast(0.01f) }
++                        }
 +                    }
++                    level = volume to value
 +                }
-+                level = volume to value
 +            }
 +        }
 +    ) {
@@ -689,8 +835,61 @@ index 0000000..005e8c4
 +                Text("${(value * 100).toInt()}%", color = Color.White)
 +            }
 +        }
-+        if (list.size > 1) {
-+            Box(Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(12.dp)) {
++        seek?.let { seconds ->
++            Text(
++                "${if (seconds >= 0) "+" else ""}${seconds}s",
++                Modifier.align(Alignment.Center).background(Color.Black.copy(alpha = 0.6f), CircleShape).padding(16.dp),
++                color = Color.White
++            )
++        }
++        Row(Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
++            TextButton(onClick = {
++                val speeds = listOf(1f, 1.25f, 1.5f, 2f, 0.75f)
++                controller.changeSpeed(speeds[(speeds.indexOf(controller.speed) + 1) % speeds.size])
++            }) { Text("${controller.speed}x", color = Color.White) }
++            IconButton(onClick = { pickSubtitle.launch(arrayOf("*/*")) }) {
++                Icon(Icons.Filled.NoteAdd, "Add subtitle file", tint = Color.White)
++            }
++            Box {
++                IconButton(onClick = { more = true }) {
++                    Icon(Icons.Filled.Tune, "Player settings", tint = Color.White)
++                }
++                DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
++                    val delaySeconds = controller.captionDelayMs / 1000f
++                    DropdownMenuItem(
++                        text = { Text("Subtitle later (+0.5s) · now ${delaySeconds}s") },
++                        onClick = { controller.changeCaptionDelay(controller.captionDelayMs + 500) }
++                    )
++                    DropdownMenuItem(
++                        text = { Text("Subtitle earlier (-0.5s)") },
++                        onClick = { controller.changeCaptionDelay(controller.captionDelayMs - 500) }
++                    )
++                    val semitones = kotlin.math.round(12 * kotlin.math.log2(controller.pitch)).toInt()
++                    DropdownMenuItem(
++                        text = { Text("Pitch up · now $semitones") },
++                        onClick = { controller.changePitch(semitones + 1) }
++                    )
++                    DropdownMenuItem(text = { Text("Pitch down") }, onClick = { controller.changePitch(semitones - 1) })
++                    DropdownMenuItem(
++                        text = { Text("Equalizer: ${controller.equalizerPreset}") },
++                        onClick = {
++                            val presets = controller.equalizerPresets()
++                            controller.chooseEqualizer(presets[(presets.indexOf(controller.equalizerPreset) + 1) % presets.size])
++                        }
++                    )
++                    DropdownMenuItem(
++                        text = { Text("Reset") },
++                        onClick = {
++                            controller.changeCaptionDelay(0)
++                            controller.changePitch(0)
++                            controller.changeSpeed(1f)
++                            controller.chooseEqualizer("Off")
++                        }
++                    )
++                }
++            }
++            if (list.size > 1) {
++                Box {
 +                IconButton(onClick = { listOpen = true }) {
 +                    Icon(Icons.AutoMirrored.Filled.PlaylistPlay, "Playlist", tint = Color.White)
 +                }
@@ -712,10 +911,11 @@ index 0000000..005e8c4
 +                }
 +            }
 +        }
++        }
 +    }
 +}
 diff --git a/app/src/main/java/com/hazel/android/ui/navigation/AppNavigation.kt b/app/src/main/java/com/hazel/android/ui/navigation/AppNavigation.kt
-index 221b2e5..96b036f 100644
+index 221b2e5..3e7ad09 100644
 --- a/app/src/main/java/com/hazel/android/ui/navigation/AppNavigation.kt
 +++ b/app/src/main/java/com/hazel/android/ui/navigation/AppNavigation.kt
 @@ -122,6 +122,7 @@ sealed class Screen(
@@ -741,7 +941,7 @@ index 221b2e5..96b036f 100644
          .collectAsState(initial = false)
 -    val playback = playerSession.playingUrl?.let { url ->
 +    val online = playerSession.playingUrl?.takeIf {
-+        it.startsWith("http") && context.getSharedPreferences("vybe_player", 0).getBoolean("online", false)
++        it.startsWith("http") && context.getSharedPreferences("vybe_player", 0).getBoolean("online_mpv", false)
 +    }
 +    LaunchedEffect(online) {
 +        val page = online ?: return@LaunchedEffect
@@ -782,10 +982,10 @@ index 36984a4..b0dd6ae 100644
  }
 diff --git a/app/src/main/java/com/hazel/android/ui/player/MpvActivity.kt b/app/src/main/java/com/hazel/android/ui/player/MpvActivity.kt
 new file mode 100644
-index 0000000..6a01074
+index 0000000..6ede489
 --- /dev/null
 +++ b/app/src/main/java/com/hazel/android/ui/player/MpvActivity.kt
-@@ -0,0 +1,382 @@
+@@ -0,0 +1,402 @@
 +package com.hazel.android.ui.player
 +
 +import android.annotation.SuppressLint
@@ -815,6 +1015,16 @@ index 0000000..6a01074
 +import kotlin.math.abs
 +
 +class MpvActivity : ComponentActivity() {
++    companion object {
++        fun open(context: android.content.Context, uri: Uri) {
++            context.startActivity(
++                Intent(context, MpvActivity::class.java)
++                    .setData(uri)
++                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
++            )
++        }
++    }
++
 +    private lateinit var video: VybeMpvView
 +    private lateinit var controls: FrameLayout
 +    private lateinit var seek: SeekBar
@@ -1142,7 +1352,17 @@ index 0000000..6a01074
 +        menu("Playlist", files.map { f -> ((if (f == current) "✓ " else "") + f.name) to { open(f.path) } })
 +    }
 +
-+    private fun realPath(uri: Uri): String? = runCatching {
++    // Subtitles are only found beside a real file path, so try every way of getting one.
++    private fun realPath(uri: Uri): String? =
++        uri.takeIf { it.scheme == "file" }?.path
++            ?: mediaPath(uri)
++            ?: runCatching {
++                contentResolver.openFileDescriptor(uri, "r")?.use {
++                    android.system.Os.readlink("/proc/self/fd/${it.fd}").takeIf { p -> p.startsWith("/") && File(p).canRead() }
++                }
++            }.getOrNull()
++
++    private fun mediaPath(uri: Uri): String? = runCatching {
 +        contentResolver.query(uri, arrayOf(MediaStore.MediaColumns.DATA), null, null, null)?.use {
 +            if (it.moveToFirst()) it.getString(0)?.takeIf { p -> File(p).canRead() } else null
 +        }
@@ -1183,10 +1403,10 @@ index e16b257..705814a 100644
                  }
 diff --git a/app/src/main/java/com/hazel/android/ui/player/VybeMpvView.kt b/app/src/main/java/com/hazel/android/ui/player/VybeMpvView.kt
 new file mode 100644
-index 0000000..113617b
+index 0000000..10a1e7b
 --- /dev/null
 +++ b/app/src/main/java/com/hazel/android/ui/player/VybeMpvView.kt
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,23 @@
 +package com.hazel.android.ui.player
 +
 +import android.content.Context
@@ -1195,7 +1415,11 @@ index 0000000..113617b
 +
 +class VybeMpvView(context: Context, attrs: AttributeSet?) : BaseMPVView(context, attrs!!) {
 +    override fun initOptions() {
++        setVo("gpu")
 +        mpv.setOptionString("profile", "fast")
++        // Android has no font configuration mpv can read, so subtitles use the system's fonts.
++        mpv.setOptionString("sub-fonts-dir", "/system/fonts")
++        mpv.setOptionString("sub-font", "Roboto")
 +        mpv.setOptionString("gpu-context", "android")
 +        mpv.setOptionString("opengl-es", "yes")
 +        mpv.setOptionString("hwdec", "mediacodec,mediacodec-copy")
@@ -1265,29 +1489,27 @@ index 9765656..910f70e 100644
      }
  }
 diff --git a/app/src/main/java/com/hazel/android/ui/screens/download/SearchOptionsSheet.kt b/app/src/main/java/com/hazel/android/ui/screens/download/SearchOptionsSheet.kt
-index f415a7a..87324e3 100644
+index f415a7a..9b7ee3f 100644
 --- a/app/src/main/java/com/hazel/android/ui/screens/download/SearchOptionsSheet.kt
 +++ b/app/src/main/java/com/hazel/android/ui/screens/download/SearchOptionsSheet.kt
-@@ -300,6 +300,16 @@ fun SearchOptionsSheet(
-                             value = stringResource(current.playEngine.labelRes),
-                             onClick = { open = SearchChoice.PLAY_ENGINE }
+@@ -293,14 +293,6 @@ fun SearchOptionsSheet(
+                             onCheckedChange = { on -> com.hazel.android.ui.screens.preferences.setPlayInBackground(context, scope, on) }
                          )
-+                    },
-+                    {
-+                        val prefs = context.getSharedPreferences("vybe_player", android.content.Context.MODE_PRIVATE)
-+                        var mpv by remember { androidx.compose.runtime.mutableStateOf(prefs.getBoolean("online", false)) }
-+                        SwitchSettingRow(
-+                            icon = Icons.Filled.PlayCircle,
-+                            title = "Play in MPVLC player",
-+                            checked = mpv,
-+                            onCheckedChange = { mpv = it; prefs.edit().putBoolean("online", it).apply() }
-+                        )
-                     }
+                     },
+-                    {
+-                        ValueSettingRow(
+-                            icon = Icons.Filled.PlayCircle,
+-                            title = stringResource(R.string.fetch_settings_play_with),
+-                            value = stringResource(current.playEngine.labelRes),
+-                            onClick = { open = SearchChoice.PLAY_ENGINE }
+-                        )
+-                    }
                  )
              )
+ 
 diff --git a/app/src/main/java/com/hazel/android/ui/screens/folders/FoldersScreen.kt b/app/src/main/java/com/hazel/android/ui/screens/folders/FoldersScreen.kt
 new file mode 100644
-index 0000000..26fdeeb
+index 0000000..c7db6e3
 --- /dev/null
 +++ b/app/src/main/java/com/hazel/android/ui/screens/folders/FoldersScreen.kt
 @@ -0,0 +1,245 @@
@@ -1389,7 +1611,7 @@ index 0000000..26fdeeb
 +private fun play(context: Context, video: Video) {
 +    val uri = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, video.id)
 +    context.startActivity(
-+        Intent(context, com.hazel.android.ui.player.MpvActivity::class.java)
++        Intent(context, com.hazel.android.ui.player.PlayerActivity::class.java)
 +            .setAction(Intent.ACTION_VIEW)
 +            .setDataAndType(uri, "video/*")
 +            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -1648,6 +1870,82 @@ index 8331925..91be200 100644
          )
      }
  }
+diff --git a/app/src/main/java/com/hazel/android/utils/LastCrash.kt b/app/src/main/java/com/hazel/android/utils/LastCrash.kt
+new file mode 100644
+index 0000000..3a61de6
+--- /dev/null
++++ b/app/src/main/java/com/hazel/android/utils/LastCrash.kt
+@@ -0,0 +1,70 @@
++package com.hazel.android.utils
++
++import android.app.Activity
++import android.app.ActivityManager
++import android.app.AlertDialog
++import android.app.ApplicationExitInfo
++import android.content.ClipData
++import android.content.ClipboardManager
++import android.content.Context
++import android.os.Build
++import java.io.File
++
++/** Shows why the app closed last time, so the cause can be copied and fixed. */
++object LastCrash {
++    private fun file(context: Context) = File(context.filesDir, "last_crash.txt")
++
++    /** Java errors are written to disk before the app dies. */
++    fun install(context: Context) {
++        val app = context.applicationContext
++        val next = Thread.getDefaultUncaughtExceptionHandler()
++        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
++            runCatching { file(app).writeText(error.stackTraceToString().take(6000)) }
++            next?.uncaughtException(thread, error)
++        }
++    }
++
++    /** Crashes inside native code (the video engine) are only known to Android itself. */
++    private fun fromSystem(context: Context): String? {
++        if (Build.VERSION.SDK_INT < 30) return null
++        val exit = context.getSystemService(ActivityManager::class.java)
++            .getHistoricalProcessExitReasons(context.packageName, 0, 1)
++            .firstOrNull() ?: return null
++        val crashed = exit.reason == ApplicationExitInfo.REASON_CRASH_NATIVE ||
++            exit.reason == ApplicationExitInfo.REASON_CRASH ||
++            exit.reason == ApplicationExitInfo.REASON_ANR
++        val prefs = context.getSharedPreferences("last_crash", Context.MODE_PRIVATE)
++        if (!crashed || exit.timestamp <= prefs.getLong("seen", 0)) return null
++        prefs.edit().putLong("seen", exit.timestamp).apply()
++        // The native trace is binary; keep only its readable words.
++        val trace = runCatching {
++            exit.traceInputStream?.use { input ->
++                Regex("[\\x20-\\x7E]{4,}").findAll(String(input.readBytes(), Charsets.ISO_8859_1))
++                    .map { it.value }
++                    .filter { ".so" in it || "abort" in it.lowercase() || "SIG" in it || "error" in it.lowercase() }
++                    .distinct().take(60).joinToString("\n")
++            }
++        }.getOrNull().orEmpty()
++        return "Reason: ${exit.reason}, status: ${exit.status}\n${exit.description.orEmpty()}\n$trace"
++    }
++
++    fun show(activity: Activity) {
++        runCatching {
++            val saved = file(activity).takeIf { it.exists() }?.readText()
++            file(activity).delete()
++            val system = fromSystem(activity)
++            if (saved == null && system == null) return
++            val report = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}\n\n" +
++                listOfNotNull(saved, system).joinToString("\n\n")
++            AlertDialog.Builder(activity)
++                .setTitle("VYBE closed unexpectedly")
++                .setMessage(report)
++                .setPositiveButton("Copy") { _, _ ->
++                    activity.getSystemService(ClipboardManager::class.java)
++                        .setPrimaryClip(ClipData.newPlainText("VYBE crash", report))
++                }
++                .setNegativeButton("Close", null)
++                .show()
++        }
++    }
++}
 diff --git a/app/src/main/res/drawable-nodpi/vybe_foreground.png b/app/src/main/res/drawable-nodpi/vybe_foreground.png
 new file mode 100644
 index 0000000000000000000000000000000000000000..b09c99e2075b7384d23a34fc5bc0ef17fce1a866
