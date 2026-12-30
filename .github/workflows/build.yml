@@ -18,7 +18,7 @@ jobs:
           fetch-depth: 0
 
       - name: Apply the patch
-        run: git apply --verbose vybe-stage1.patch
+        run: git apply --verbose vybe-stage4.patch
 
       - uses: actions/setup-java@v4
         with:
