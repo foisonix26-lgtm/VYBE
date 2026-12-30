@@ -18,7 +18,15 @@ jobs:
           fetch-depth: 0
 
       - name: Apply the patch
-        run: git apply --verbose vybe-stage4.patch
+        run: |
+          # Uses the patch in the main folder that was uploaded or changed most recently.
+          patch=""
+          while IFS= read -r f; do
+            if [ -f "$f" ]; then patch="$f"; break; fi
+          done < <(git -c core.quotePath=false log --diff-filter=AMR --name-only --pretty=format: -- ':(glob)*.patch')
+          test -n "$patch" || { echo "No .patch file found in the main folder"; exit 1; }
+          echo "Applying: $patch"
+          git apply --verbose "$patch"
 
       - uses: actions/setup-java@v4
         with:
